@@ -48,11 +48,11 @@ This route fills with a specified color starting from a specified position for a
 Not required.
 
 ### Parameters
-| Parameter | Type    | Default    | Description                           |
-|-----------|---------|------------|---------------------------------------|
-| Color     | Color   | Required   | The color you are setting it to.      |
-| Start     | Integer | 0          | Where the section starts.             |
-| Length    | Integer | All pixels | How long the section you are fill is. |
+| Parameter | Type                                                          | Default    | Description                           |
+|-----------|---------------------------------------------------------------|------------|---------------------------------------|
+| Color     | [Color](https://github.com/csmith1188/formPix/wiki/API#color) | Required   | The color you are setting it to.      |
+| Start     | Integer                                                       | 0          | Where the section starts.             |
+| Length    | Integer                                                       | All pixels | How long the section you are fill is. |
 
 ### Response
 | Status Code | Status                | Description                                                             |
@@ -71,10 +71,10 @@ This route sets a specific pixel on the board with a specified color.
 Not required.
 
 ### Parameters
-| Parameter | Type          | Default  | Description                   |
-|-----------|---------------|----------|-------------------------------|
-| Pixel     | PixelLocation | Required | The pixel you are changing.   |
-| color     | Color         | Required | The color it is being set to. |
+| Parameter | Type                                                                          | Default  | Description                   |
+|-----------|-------------------------------------------------------------------------------|----------|-------------------------------|
+| Pixel     | [PixelLocation](https://github.com/csmith1188/formPix/wiki/API#pixellocation) | Required | The pixel you are changing.   |
+| color     | [Color](https://github.com/csmith1188/formPix/wiki/API#color)                 | Required | The color it is being set to. |
 
 ### Response
 | Status Code | Status                | Description                                                             |
@@ -93,9 +93,9 @@ This route sets multiple pixels on the board with specified colors.
 Not required.
 
 ### Parameters
-| Parameter | Type  | Default  | Description                                                                                                                                                                                                                                                                                           |
-|-----------|-------|----------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Pixels    | Array | Required | An array containing the pixel data for an image. Each element in the array represents a pixel and its color information. If there are multiple references to the same pixel, the last one is the one that works. For more details about the structure of the pixel object, refer to the pixel object. |
+| Parameter | Type  | Default  | Description                                                                                                                                                                                                                                                                                                                                                   |
+|-----------|-------|----------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Pixels    | Array | Required | An array containing the pixel data for an image. Each element in the array represents a pixel and its color information. If there are multiple references to the same pixel, the last one is the one that works. For more details about the structure of the pixel object, refer to the [pixel object](https://github.com/csmith1188/formPix/wiki/API#pixel). |
 
 ### Response
 | Status Code | Status                | Description                                                             |
@@ -114,11 +114,11 @@ This route displays a string on the board with specified text color and backgrou
 Not required.
 
 ### Parameters
-| Parameter       | Type   | Default  | Description            |
-|-----------------|--------|----------|------------------------|
-| text            | String | Required | The text to display.   |
-| textColor       | Color  | Required | The color of the text. |
-| backgroundColor | Color  | Required | The background color.  |
+| Parameter       | Type                                                          | Default  | Description            |
+|-----------------|---------------------------------------------------------------|----------|------------------------|
+| text            | String                                                        | Required | The text to display.   |
+| textColor       | [Color](https://github.com/csmith1188/formPix/wiki/API#color) | Required | The color of the text. |
+| backgroundColor | [Color](https://github.com/csmith1188/formPix/wiki/API#color) | Required | The background color.  |
 
 ### Response
 | Status Code | Status                | Description                                                             |
