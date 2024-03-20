@@ -93,9 +93,9 @@ This route sets multiple pixels on the board with specified colors.
 Not required.
 
 ### Parameters
-| Parameter | Type  | Default  | Description                                                                                                                                                                                                   |
-|-----------|-------|----------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Pixels    | Array | Required | An array containing the pixel data for an image. Each element in the array represents a pixel and its color information. For more details about the structure of the pixel object, refer to the pixel object. |
+| Parameter | Type  | Default  | Description                                                                                                                                                                                                                                                                                           |
+|-----------|-------|----------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Pixels    | Array | Required | An array containing the pixel data for an image. Each element in the array represents a pixel and its color information. If there are multiple references to the same pixel, the last one is the one that works. For more details about the structure of the pixel object, refer to the pixel object. |
 
 ### Response
 | Status Code | Status                | Description                                                             |
@@ -114,14 +114,15 @@ This route displays a string on the board with specified text color and backgrou
 Not required.
 
 ### Parameters
-- `string`: String
-  - The string to display.
-- `textColor`: String (Hexadecimal)
-  - The color of the text.
-- `backgroundColor`: String (Hexadecimal)
-  - The background color.
+| Parameter       | Type   | Default  | Description            |
+|-----------------|--------|----------|------------------------|
+| text            | String | Required | The text to display.   |
+| textColor       | Color  | Required | The color of the text. |
+| backgroundColor | Color  | Required | The background color.  |
 
 ### Response
-- `200 OK`: The string has been displayed successfully.
-- `400 Bad Request`: If there's an issue with the provided parameters.
-- `500 Internal Server Error`: If an unexpected error occurs.
+| Status Code | Status                | Description                                                             |
+|-------------|-----------------------|-------------------------------------------------------------------------|
+| 200         | OK                    | The bar has been filled successfully.                                   |
+| 400         | Bad Request           | There's an issue with the provided parameters, it will return an error. |
+| 500         | Internal Server Error | There was a error with the server.                                      |
