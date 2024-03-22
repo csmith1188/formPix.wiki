@@ -45,14 +45,38 @@ This route fills with a specified color starting from a specified position for a
 ```POST /fill```
 
 ### Authentication
-Not required.
+Needs api and lights permissions.
 
 ### Parameters
 | Parameter | Type                                                          | Default    | Description                           |
 |-----------|---------------------------------------------------------------|------------|---------------------------------------|
-| Color     | [Color](https://github.com/csmith1188/formPix/wiki/API#color) | Required   | The color you are setting it to.      |
-| Start     | Integer                                                       | 0          | Where the section starts.             |
-| Length    | Integer                                                       | All pixels | How long the section you are fill is. |
+| color     | [Color](https://github.com/csmith1188/formPix/wiki/API#color) | Required   | The color you are setting it to.      |
+| start     | Integer                                                       | 0          | Where the section starts.             |
+| length    | Integer                                                       | All pixels | How long the section you are fill is. |
+
+### Response
+| Status Code | Status                | Description                                                             |
+|-------------|-----------------------|-------------------------------------------------------------------------|
+| 200         | OK                    | The bar has been filled successfully.                                   |
+| 400         | Bad Request           | There's an issue with the provided parameters, it will return an error. |
+| 500         | Internal Server Error | There was a error with the server.                                      |
+
+## Route: Fill with Gradient
+This route fills with a gradient starting from a specified position for a specified length.
+
+### URL
+```POST /gradient```
+
+### Authentication
+Needs api and lights permissions.
+
+### Parameters
+| Parameter  | Type                                                          | Default    | Description                           |
+|------------|---------------------------------------------------------------|------------|---------------------------------------|
+| startColor | [Color](https://github.com/csmith1188/formPix/wiki/API#color) | Required   | The start color of the gradient.      |
+| endColor   | [Color](https://github.com/csmith1188/formPix/wiki/API#color) | Required   | The end color of the gradient.        |
+| start      | Integer                                                       | 0          | Where the section starts.             |
+| length     | Integer                                                       | All pixels | How long the section you are fill is. |
 
 ### Response
 | Status Code | Status                | Description                                                             |
@@ -68,7 +92,7 @@ This route sets a specific pixel on the board with a specified color.
 ```POST /setPixel```
 
 ### Authentication
-Not required.
+Needs api and lights permissions.
 
 ### Parameters
 | Parameter | Type                                                                          | Default  | Description                   |
@@ -90,7 +114,7 @@ This route sets multiple pixels on the board with specified colors.
 ```POST /setPixels```
 
 ### Authentication
-Not required.
+Needs api and lights permissions.
 
 ### Parameters
 | Parameter | Type  | Default  | Description                                                                                                                                                                                                                                                                                                                                                   |
@@ -111,7 +135,7 @@ This route displays a string on the board with specified text color and backgrou
 ```POST /say```
 
 ### Authentication
-Not required.
+Needs api and lights permissions.
 
 ### Parameters
 | Parameter       | Type                                                          | Default  | Description            |
