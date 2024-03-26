@@ -1,3 +1,46 @@
+# Usage in NodeJS
+## Set up constants
+Set the address for the FormbarJS instance you wish to connect to, and your API Key...
+```JS
+const FORM_PIX_URL = 'http://172.16.3.159:421/api';
+const API_KEY = 'get ur own api key and put it here';
+```
+You can get your API key by logging into the instance of FormbarJS you wish to interact with and going to `/apikey`.
+## Prepare header for API calls
+```JS
+let reqOptions =
+{
+	method: 'POST',
+	headers: {
+		'API': API_KEY,
+		'Content-Type': 'application/json'
+	}
+};
+```
+## Make the GET request
+```JS
+let params = new URLSearchParams({
+	startColor: '#ff0000',
+	endColor: '#0000ff'
+})
+
+fetch(`${FORM_PIX_URL}/gradient?${params.toString()}`, reqOptions)
+	.then((response) => {
+		// Convert received data to JSON
+		return response.json();
+	})
+	.then((data) => {
+		// Log the data if the request is successful
+		console.log(data);
+	})
+	.catch((err) => {
+		// If there's a problem, handle it...
+		if (err) console.log('connection closed due to errors:', err);
+	});
+```
+
+# API
+
 ## Request Objects
 
 ### Color
