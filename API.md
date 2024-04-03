@@ -17,14 +17,19 @@ let reqOptions =
 	}
 };
 ```
-## Make the GET request
+
+## Add query parameters
+You need to use URLSearchParams to convert query parameters into an escaped version the browser can read. For example this turns into "startColor=%23ff0000&endColor=%230000ff"
 ```JS
 let params = new URLSearchParams({
 	startColor: '#ff0000',
 	endColor: '#0000ff'
-})
+}).toString()
+```
 
-fetch(`${FORM_PIX_URL}/gradient?${params.toString()}`, reqOptions)
+## Make the GET request
+```JS
+fetch(`${FORM_PIX_URL}/gradient?${params}`, reqOptions)
 	.then((response) => {
 		// Convert received data to JSON
 		return response.json();
