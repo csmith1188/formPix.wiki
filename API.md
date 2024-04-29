@@ -90,7 +90,7 @@ this can be in one of two formats
 This route fills with a specified color starting from a specified position for a specified length.
 
 ### URL
-```POST /fill```
+```POST /api/fill```
 
 ### Authentication
 Needs api and lights permissions.
@@ -113,7 +113,7 @@ Needs api and lights permissions.
 This route fills with a gradient starting from a specified position for a specified length.
 
 ### URL
-```POST /gradient```
+```POST /api/gradient```
 
 ### Authentication
 Needs api and lights permissions.
@@ -137,7 +137,7 @@ Needs api and lights permissions.
 This route sets a specific pixel on the board with a specified color.
 
 ### URL
-```POST /setPixel```
+```POST /api/setPixel```
 
 ### Authentication
 Needs api and lights permissions.
@@ -159,7 +159,7 @@ Needs api and lights permissions.
 This route sets multiple pixels on the board with specified colors.
 
 ### URL
-```POST /setPixels```
+```POST /api/setPixels```
 
 ### Authentication
 Needs api and lights permissions.
@@ -180,7 +180,7 @@ Needs api and lights permissions.
 This route displays a string on the board with specified text color and background color.
 
 ### URL
-```POST /say```
+```POST /api/say```
 
 ### Authentication
 Needs api and lights permissions.
