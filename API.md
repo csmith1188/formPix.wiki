@@ -198,3 +198,48 @@ Needs api and lights permissions.
 | 200         | OK                    | The bar has been filled successfully.                                   |
 | 400         | Bad Request           | There's an issue with the provided parameters, it will return an error. |
 | 500         | Internal Server Error | There was a error with the server.                                      |
+
+## Route: Get Sounds
+This route returns a list of all the sounds available.
+
+### URL
+```GET /api/getSounds```
+
+### Authentication
+Needs api and sounds permissions.
+
+### Parameters
+| Parameter | Type          | Default | Description                                                                |
+|-----------|---------------|---------|----------------------------------------------------------------------------|
+| type      | "bgm"\|"sfx"\ | Null    | The type of sound you want to get. If not provided it will send both types. |
+
+### Response
+| Status Code | Status | Description                                                                                                       |
+|-------------|--------|-------------------------------------------------------------------------------------------------------------------|
+| 200         | OK     | It will return the sounds in an array, if you select all it will return an object with arrays called bgm and sfx. |
+
+## Route: Play Sound
+This route plays a sound on the board.
+
+### URL
+```POST /api/playSound```
+
+### Authentication
+Needs api and sounds permissions.
+
+### Parameters
+| Parameter | Type   | Default | Description                                        |
+|-----------|--------|---------|----------------------------------------------------|
+| bgm       | String | Null    | The name of the background music you want to play. |
+| sfx       | String | Null    | The name of the sound effect you want to play.     |
+
+- You can only play one sound at a time. If you provide both a bgm and sfx, it will not play
+- You have to provide at least one of the two parameters, bgm or sfx, to play a sound
+
+### Response
+| Status Code | Status                | Description                                                             |
+|-------------|-----------------------|-------------------------------------------------------------------------|
+| 200         | OK                    | The sound is being played.                                              |
+| 400         | Bad Request           | There's an issue with the provided parameters, it will return an error. |
+| 404         | Not Found             | The sound you are trying to play does not exist.                        |
+| 500         | Internal Server Error | There was a error with the server.                                      |
