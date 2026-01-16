@@ -186,11 +186,12 @@ This route displays a string on the board with specified text color and backgrou
 Needs api and lights permissions.
 
 ### Parameters
-| Parameter       | Type                                                          | Default  | Description            |
-|-----------------|---------------------------------------------------------------|----------|------------------------|
-| text            | String                                                        | Required | The text to display.   |
-| textColor       | [Color](https://github.com/csmith1188/formPix/wiki/API#color) | Required | The color of the text. |
-| backgroundColor | [Color](https://github.com/csmith1188/formPix/wiki/API#color) | Required | The background color.  |
+| Parameter       | Type                                                          | Default  | Description                            |
+|-----------------|---------------------------------------------------------------|----------|----------------------------------------|
+| text            | String                                                        | Required | The text to display.                   |
+| textColor       | [Color](https://github.com/csmith1188/formPix/wiki/API#color) | Required | The color of the text.                 |
+| backgroundColor | [Color](https://github.com/csmith1188/formPix/wiki/API#color) | Required | The background color.                  |
+| scroll          | Integer                                                       | Optional | The speed in ms that the text will scroll across the board.|
 
 ### Response
 | Status Code | Status                | Description                                                             |
