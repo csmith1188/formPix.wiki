@@ -109,6 +109,54 @@ Needs api and lights permissions.
 | 400         | Bad Request           | There's an issue with the provided parameters, it will return an error. |
 | 500         | Internal Server Error | There was a error with the server.                                      |
 
+## Route: Display Progress Bar with Foreground and Background Colors
+
+This route displays a progress bar on the LED strip and optionally animates it based on the provided parameters.
+
+### URL
+POST /api/progress
+
+### Authentication
+Needs api and lights permissions.
+
+### Parameters
+
+#### Required Parameters
+| Parameter | Type  | Default  | Description |
+|----------|-------|----------|-------------|
+| fg1      | Color | #FFFFFF  | Foreground color 1 (the fill color start). |
+| bg1      | Color | #000000  | Background color 1 (the empty bar color start). |
+
+#### Optional Gradient Parameters
+| Parameter | Type  | Default | Description |
+|----------|-------|---------|-------------|
+| fg2      | Color | fg1     | Foreground color 2 (the fill color end). If not provided, a solid color is used. |
+| bg2      | Color | bg1     | Background color 2 (the empty bar color end). If not provided, a solid color is used. |
+
+#### Position & Size Parameters
+| Parameter | Type    | Default       | Description |
+|----------|---------|---------------|-------------|
+| start    | Integer | 0             | Starting pixel position on the LED strip. |
+| length   | Integer | .env value    | Number of pixels the progress bar spans. |
+
+#### Fill Parameters
+| Parameter     | Type    | Default | Description |
+|---------------|---------|---------|-------------|
+| startingFill  | Integer | 0       | Initial fill percentage (0–100). Allows the bar to start partially filled. |
+
+#### Animation Parameters
+| Parameter | Type    | Default | Description |
+|----------|---------|---------|-------------|
+| duration | Integer | Instant| Animation duration in milliseconds. If omitted, the bar fills instantly to 100%. |
+| interval | Integer | 50      | Update interval in milliseconds (lower values are smoother but more CPU intensive). |
+
+### Response
+| Status Code | Status                | Description |
+|-------------|-----------------------|-------------|
+| 200         | OK                    | The progress bar was displayed successfully. |
+| 400         | Bad Request           | There was an issue with the provided parameters. |
+| 500         | Internal Server Error | An error occurred on the server. |
+
 ## Route: Fill with Gradient
 This route fills with a gradient starting from a specified position for a specified length.
 
