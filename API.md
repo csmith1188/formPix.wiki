@@ -157,6 +157,29 @@ Needs api and lights permissions.
 | 400         | Bad Request           | There was an issue with the provided parameters. |
 | 500         | Internal Server Error | An error occurred on the server. |
 
+## Route: Rave mode
+This route turns the bar into a mess of colors.
+
+### URL
+```POST /api/rave```
+
+### Authentication
+Needs api and lights permissions.
+
+### Parameters
+| Parameter  | Type                                                          | Default    | Description                           |
+|------------|---------------------------------------------------------------|------------|---------------------------------------|
+| mode       | text                                                          | Required   | The rave you want, it can be rainbow, strobe, pulse, or chase      |
+| speed      | Integer                                                       | 50         | Animation speed in ms                 |
+| intensity  | Integer                                                       | 100        | Brightness level                      |
+
+### Response
+| Status Code | Status                | Description                                                             |
+|-------------|-----------------------|-------------------------------------------------------------------------|
+| 200         | OK                    | The bar has been filled successfully.                                   |
+| 400         | Bad Request           | There's an issue with the provided parameters, it will return an error. |
+| 500         | Internal Server Error | There was a error with the server.                                      |
+
 ## Route: Fill with Gradient
 This route fills with a gradient starting from a specified position for a specified length.
 
@@ -180,6 +203,7 @@ Needs api and lights permissions.
 | 200         | OK                    | The bar has been filled successfully.                                   |
 | 400         | Bad Request           | There's an issue with the provided parameters, it will return an error. |
 | 500         | Internal Server Error | There was a error with the server.                                      |
+
 
 ## Route: Set Pixel to Color
 This route sets a specific pixel on the board with a specified color.
