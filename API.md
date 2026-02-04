@@ -180,6 +180,8 @@ Needs api and lights permissions.
 | 400         | Bad Request           | There's an issue with the provided parameters, it will return an error. |
 | 500         | Internal Server Error | There was a error with the server.                                      |
 
+### To stop a rave use the api/rave/stop request.
+
 ## Route: Fill with Gradient
 This route fills with a gradient starting from a specified position for a specified length.
 
