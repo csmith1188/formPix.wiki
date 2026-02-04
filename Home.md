@@ -14,11 +14,3 @@ Connect a classroom to the formbar server to edit the individual classroom. It a
 ### Websockets
 > **'vbData'**  
 vbData accepts an object from the server with all users poll data in that specific class. That data is taken and converted to a more readable form using totalStudents() and changeData(). This data is then sent to changeLights() to update the lightbar in the classroom. 
-
-## SFX
-
-
-## BGM
-
-
-## Remote Control
