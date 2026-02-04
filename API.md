@@ -169,7 +169,7 @@ Needs api and lights permissions.
 ### Parameters
 | Parameter  | Type                                                          | Default    | Description                           |
 |------------|---------------------------------------------------------------|------------|---------------------------------------|
-| mode       | text                                                          | Required   | The rave you want, it can be rainbow, strobe, pulse, or chase      |
+| mode       | text                                                          | Required   | The rave you want, it can be rainbow, strobe, pulse, chase, or crazy, which is a combination of all 3 modes      |
 | speed      | Integer                                                       | 50         | Animation speed in ms                 |
 | intensity  | Integer                                                       | 100        | Brightness level                      |
 
