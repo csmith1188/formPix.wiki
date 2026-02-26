@@ -338,6 +338,23 @@ No parameters required.
 }
 ```
 
+| Field           | Type    | Description                                                              |
+|-----------------|---------|--------------------------------------------------------------------------|
+| message         | String  | The current text being displayed on the LED board.                       |
+| textColor       | String  | The hex color code of the text (e.g., "#FFFFFF" for white).             |
+| backgroundColor | String  | The hex color code of the background (e.g., "#000000" for black).       |
+| scroll          | Number  | The scroll speed in milliseconds (lower = faster).                       |
+| textLength      | Number  | The length of the current message in characters.                         |
+| isActive        | Boolean | Whether a custom message is currently being displayed.                   |
+| timestamp       | String  | ISO 8601 timestamp of when the display was last updated (null if never).|
+| brightness      | Number  | The brightness level of the display (0-100).                             |
+| isScrolling     | Boolean | Whether the text is currently scrolling based on message length.         |
+
+### Notes
+- If no message has been displayed yet, it returns the default Formbar URL message
+- The `isActive` field is `false` when showing the default message, `true` when showing a custom message
+- The `isScrolling` field is calculated based on whether the text length exceeds the display width
+
 ### URL
 ```GET /api/getSounds```
 
