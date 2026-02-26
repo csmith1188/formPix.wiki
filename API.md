@@ -335,7 +335,8 @@ No parameters required.
     "brightness": 100,
     "isScrolling": true
   }
-}```
+}
+```
 
 ### URL
 ```GET /api/getSounds```
