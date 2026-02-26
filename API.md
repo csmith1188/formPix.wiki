@@ -89,6 +89,8 @@ this can be in one of two formats
 ## Route: Fill with Color
 This route fills with a specified color starting from a specified position for a specified length.
 
+## POST Requests
+
 ### URL
 ```POST /api/fill```
 
@@ -278,25 +280,6 @@ Needs api and lights permissions.
 This route returns a list of all the sounds available.
 
 ### URL
-```GET /api/getSounds```
-
-### Authentication
-Needs api and sounds permissions.
-
-### Parameters
-| Parameter | Type          | Default | Description                                                                |
-|-----------|---------------|---------|----------------------------------------------------------------------------|
-| type      | "bgm"\|"sfx"\ | Null    | The type of sound you want to get. If not provided it will send both types. |
-
-### Response
-| Status Code | Status | Description                                                                                                       |
-|-------------|--------|-------------------------------------------------------------------------------------------------------------------|
-| 200         | OK     | It will return the sounds in an array, if you select all it will return an object with arrays called bgm and sfx. |
-
-## Route: Play Sound
-This route plays a sound on the board.
-
-### URL
 ```POST /api/playSound```
 
 ### Authentication
@@ -318,3 +301,57 @@ Needs api and sounds permissions.
 | 400         | Bad Request           | There's an issue with the provided parameters, it will return an error. |
 | 404         | Not Found             | The sound you are trying to play does not exist.                        |
 | 500         | Internal Server Error | There was a error with the server.                                      |
+
+
+## GET Requests
+
+### URL
+```GET /api/getDisplay```
+
+### Authentication
+Needs api permission.
+
+### Parameters
+No parameters required.
+
+### Response
+| Status Code | Status                | Description                                                             |
+|-------------|-----------------------|-------------------------------------------------------------------------|
+| 200         | OK                    | Successfully retrieved the current display information.                 |
+| 500         | Internal Server Error | There was an error with the server.                                     |
+
+### Response Body (200 OK)
+```json
+{
+  "source": "Formpix",
+  "display": {
+    "message": "formbeta.yorktechapps.com",
+    "textColor": "#FFFFFF",
+    "backgroundColor": "#000000",
+    "scroll": 100,
+    "textLength": 25,
+    "isActive": true,
+    "timestamp": "2026-02-26T14:19:53.000Z",
+    "brightness": 100,
+    "isScrolling": true
+  }
+}
+
+### URL
+```GET /api/getSounds```
+
+### Authentication
+Needs api and sounds permissions.
+
+### Parameters
+| Parameter | Type          | Default | Description                                                                |
+|-----------|---------------|---------|----------------------------------------------------------------------------|
+| type      | "bgm"\|"sfx"\ | Null    | The type of sound you want to get. If not provided it will send both types. |
+
+### Response
+| Status Code | Status | Description                                                                                                       |
+|-------------|--------|-------------------------------------------------------------------------------------------------------------------|
+| 200         | OK     | It will return the sounds in an array, if you select all it will return an object with arrays called bgm and sfx. |
+
+## Route: Play Sound
+This route plays a sound on the board.
