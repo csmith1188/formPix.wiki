@@ -276,32 +276,37 @@ Needs api and lights permissions.
 | 400         | Bad Request           | There's an issue with the provided parameters, it will return an error. |
 | 500         | Internal Server Error | There was a error with the server.                                      |
 
-## Route: Get Sounds
-This route returns a list of all the sounds available.
+## Route: Play Sound
+
+This route plays a sound file on the display board.
 
 ### URL
-```POST /api/playSound```
+```
+POST /api/playSound
+```
 
 ### Authentication
-Needs api and sounds permissions.
+Requires an `api` header with `auxiliary` permissions.
 
 ### Parameters
-| Parameter | Type   | Default | Description                                        |
-|-----------|--------|---------|----------------------------------------------------|
-| bgm       | String | Null    | The name of the background music you want to play. |
-| sfx       | String | Null    | The name of the sound effect you want to play.     |
+| Parameter | Type   | Default | Description                                            |
+|-----------|--------|---------|--------------------------------------------------------|
+| formbar   | String | Null    | The filename of a formbar sound effect to play.        |
+| meme      | String | Null    | The filename of a meme sound effect to play.           |
 
-- You can only play one sound at a time. If you provide both a bgm and sfx, it will not play
-- You have to provide at least one of the two parameters, bgm or sfx, to play a sound
+- You can only play one sound at a time. If both `formbar` and `meme` are provided, the request will be rejected.
+- You must provide at least one of `formbar` or `meme`.
+- If a sound is already playing, the request will be rejected until it finishes.
+- Filenames must exactly match those returned by `/api/getSounds`.
 
 ### Response
-| Status Code | Status                | Description                                                             |
-|-------------|-----------------------|-------------------------------------------------------------------------|
-| 200         | OK                    | The sound is being played.                                              |
-| 400         | Bad Request           | There's an issue with the provided parameters, it will return an error. |
-| 404         | Not Found             | The sound you are trying to play does not exist.                        |
-| 500         | Internal Server Error | There was a error with the server.                                      |
-
+| Status Code | Status                | Description                                                         |
+|-------------|-----------------------|---------------------------------------------------------------------|
+| 200         | OK                    | The sound is being played.                                          |
+| 400         | Bad Request           | There's an issue with the provided parameters.                      |
+| 404         | Not Found             | The sound file you are trying to play does not exist.               |
+| 429         | Too Many Requests     | Another sound is already playing. Try again when it has finished.   |
+| 500         | Internal Server Error | There was an error with the server.                                 |
 
 ## GET Requests
 
@@ -355,21 +360,26 @@ No parameters required.
 - The `isActive` field is `false` when showing the default message, `true` when showing a custom message
 - The `isScrolling` field is calculated based on whether the text length exceeds the display width
 
+## Route: Get Sounds
+
+This route returns a list of all available sounds.
+
 ### URL
-```GET /api/getSounds```
+```
+GET /api/getSounds
+```
 
 ### Authentication
-Needs api and sounds permissions.
+Requires an `api` header with `auxiliary` permissions.
 
 ### Parameters
-| Parameter | Type          | Default | Description                                                                |
-|-----------|---------------|---------|----------------------------------------------------------------------------|
-| type      | "bgm"\|"sfx"\ | Null    | The type of sound you want to get. If not provided it will send both types. |
+| Parameter | Type   | Default | Description                                                                 |
+|-----------|--------|---------|-----------------------------------------------------------------------------|
+| type      | String | Null    | Filter sounds by type. Accepted values: `formbar`, `meme`. Omit to get all. |
 
 ### Response
-| Status Code | Status | Description                                                                                                       |
-|-------------|--------|-------------------------------------------------------------------------------------------------------------------|
-| 200         | OK     | It will return the sounds in an array, if you select all it will return an object with arrays called bgm and sfx. |
-
-## Route: Play Sound
-This route plays a sound on the board.
+| Status Code | Status                | Description                                              |
+|-------------|-----------------------|----------------------------------------------------------|
+| 200         | OK                    | Returns the sound list. See formats below.               |
+| 400         | Bad Request           | An invalid `type` value was provided.                    |
+| 500         | Internal Server Error | There was an error with the server.                      |
