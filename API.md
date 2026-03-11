@@ -293,6 +293,7 @@ Requires an `api` header with `auxiliary` permissions.
 |-----------|--------|---------|--------------------------------------------------------|
 | formbar   | String | Null    | The filename of a formbar sound effect to play.        |
 | meme      | String | Null    | The filename of a meme sound effect to play.           |
+| volume    | Integer| 75      | The volume that you want the sound effect to play.     |
 
 - You can only play one sound at a time. If both `formbar` and `meme` are provided, the request will be rejected.
 - You must provide at least one of `formbar` or `meme`.
